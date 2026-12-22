@@ -26,6 +26,7 @@ Este repositório é mantido por Carlos Alexandre Quevedo com o apoio de mais de
 - **Primeiro contato:** não pedir relato clínico antes da sessão.
 - **Sem chamadas de continuação entre seções:** nada de links do tipo "Como funciona o primeiro encontro" ou "Contato e informações" e nenhum botão de agendamento no fim das seções (decisão de 10/11/2026). O contato fica no cabeçalho e no botão flutuante.
 - **Fontes e scripts externos:** fontes sempre locais; nenhum script externo além do rastreador do Metricool já documentado.
+- **Hospedagem:** Cloudflare no lugar da Netlify, a pedido de Alexandre (22/12/2026). Configuração em `docs/SITE.md`, seção 16.
 
 ## Registro de sessões
 
@@ -35,3 +36,4 @@ Este repositório é mantido por Carlos Alexandre Quevedo com o apoio de mais de
 - 10/11/2026, Claude: removeu o link "Como funciona o primeiro encontro" e o botão "Agendar o primeiro encontro", a pedido de Alexandre; limpou o CSS sem uso.
 - 11/11/2026, Claude: trocou a foto da seção Sobre mim por `psicologo-2026.webp` (blazer marinho, sem retoques), atualizou teste e documentação. Pendência: substituir `psicologo.jpg`, ainda usado como imagem de compartilhamento.
 - 11/11/2026, Claude: criou e aplicou `compartilhamento.jpg` (1200 × 630 px) como imagem de compartilhamento (Open Graph, X) e dos dados estruturados; a pendência do `psicologo.jpg` foi resolvida.
+- 22/12/2026, Claude: preparou o repositório para o Cloudflare (`.nvmrc`, `wrangler.jsonc` e documentação). Pendência: remover o `netlify.toml` depois que o domínio responder pelo Cloudflare.

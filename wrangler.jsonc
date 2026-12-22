@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "gallant-galileo",
+  "compatibility_date": "2026-12-17",
+  // Site estático: só arquivos de dist/, sem código de servidor nem adaptador do Astro.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  // Exigido por `wrangler preview`, que publica a prévia de cada branch.
+  "previews": {}
+}

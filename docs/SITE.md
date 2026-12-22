@@ -27,7 +27,7 @@ Stack:
 - React
 - Lucide React
 - CSS próprio
-- Netlify
+- Cloudflare (em migração a partir da Netlify)
 
 A página pública atual é única:
 
@@ -376,10 +376,22 @@ O site atual ainda não contém a galeria de fotos dos consultórios nem a pági
 
 ## 16. Deploy
 
-Netlify:
+Em migração da Netlify para o Cloudflare desde 22/12/2026. O projeto criado no painel é do tipo Workers com arquivos estáticos; a mesma configuração serve para o Pages.
 
+Cloudflare:
+
+- repositório: `calexquevedo-hub/gallant-galileo`
+- branch de produção: `codex/migrate-astro`
 - comando de build: `npm run build`
 - pasta publicada: `dist`
+- comando de publicação (Workers): `npx wrangler deploy`
+- Node.js: versão 22, definida em `.nvmrc` (o Astro 7 exige 22.12 ou mais recente)
+
+O `wrangler.jsonc` informa ao Cloudflare que o site é estático e fica em `dist`. Não remover: sem ele, o fluxo Workers do painel tenta instalar o adaptador `@astrojs/cloudflare` e a publicação falha (ocorreu em 22/12/2026).
+
+Caminhos desconhecidos recebem o `index.html` (`not_found_handling`), o mesmo efeito da regra que existe no `netlify.toml`.
+
+O `netlify.toml` é mantido apenas até o domínio responder pelo Cloudflare. Depois disso, pode ser removido.
 
 O `astro.config.ts` define:
 
@@ -393,7 +405,7 @@ Antes de publicar:
 2. `npm test` (executa `astro build` e depois `node --test`)
 3. `npm run build`
 
-Nunca publicar com teste falhando. Um erro de sintaxe no arquivo de testes faz o conjunto inteiro falhar antes de rodar, e a proteção contra regressões deixa de existir sem aviso no deploy (o Netlify só executa o build).
+Nunca publicar com teste falhando. Um erro de sintaxe no arquivo de testes faz o conjunto inteiro falhar antes de rodar, e a proteção contra regressões deixa de existir sem aviso no deploy (a hospedagem só executa o build).
 
 Regras para escrever testes em `test/site.test.mjs`:
 
