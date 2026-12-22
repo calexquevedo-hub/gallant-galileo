@@ -196,12 +196,13 @@ O `npm test` executa primeiro o build Astro e depois os testes em Node.
 
 ## Deploy
 
-A hospedagem está em migração da Netlify para o **Cloudflare Pages** (pedido de Alexandre em 22/12/2026). Configuração do projeto no Cloudflare Pages:
+A hospedagem está em migração da Netlify para o **Cloudflare** (pedido de Alexandre em 22/12/2026). Configuração do projeto:
 
 - branch de produção: `codex/migrate-astro`
 - comando de build: `npm run build`
 - pasta publicada: `dist`
 - versão do Node.js: definida em `.nvmrc`
+- site estático declarado em `wrangler.jsonc`
 
 O `netlify.toml` continua no repositório até o domínio passar a responder pelo Cloudflare. Detalhes em `docs/SITE.md`, seção 16.
 
