@@ -27,7 +27,7 @@ Stack:
 - React
 - Lucide React
 - CSS próprio
-- Cloudflare (em migração a partir da Netlify)
+- Cloudflare
 
 A página pública atual é única:
 
@@ -376,7 +376,7 @@ O site atual ainda não contém a galeria de fotos dos consultórios nem a pági
 
 ## 16. Deploy
 
-Em migração da Netlify para o Cloudflare desde 22/12/2026. O projeto criado no painel é do tipo Workers com arquivos estáticos; a mesma configuração serve para o Pages.
+Hospedado no Cloudflare desde 22/12/2026, com o domínio (com e sem `www`) e o DNS também no Cloudflare. Antes ficava na Netlify. O projeto criado no painel é do tipo Workers com arquivos estáticos; a mesma configuração serve para o Pages.
 
 Cloudflare:
 
@@ -389,9 +389,7 @@ Cloudflare:
 
 O `wrangler.jsonc` informa ao Cloudflare que o site é estático e fica em `dist`. Não remover: sem ele, o fluxo Workers do painel tenta instalar o adaptador `@astrojs/cloudflare` e a publicação falha (ocorreu em 22/12/2026).
 
-Caminhos desconhecidos recebem o `index.html` (`not_found_handling`), o mesmo efeito da regra que existe no `netlify.toml`.
-
-O `netlify.toml` é mantido apenas até o domínio responder pelo Cloudflare. Depois disso, pode ser removido.
+Caminhos desconhecidos recebem o `index.html` (`not_found_handling`).
 
 O `astro.config.ts` define:
 
